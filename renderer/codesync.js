@@ -153,7 +153,7 @@ function applyPage(site, page, editedHtml, ctx) {
       const p = n.querySelector('blockquote') || n, cite = n.querySelector('figcaption');
       return make('quote', { text: textWithBreaks(p), cite: cite ? textWithBreaks(cite) : '' }, pair);
     }
-    if (tag === 'HR') return make('divider', { variant: classOf(n, 'wv-divider--') || 'line', direction: n.classList.contains('is-vertical') || n.getAttribute('aria-orientation') === 'vertical' ? 'vertical' : 'horizontal', fill: n.classList.contains('is-fill') }, pair);
+    if (tag === 'HR') return make('divider', { variant: classOf(n, 'wv-divider--') || 'line', direction: n.classList.contains('is-vertical') || n.getAttribute('aria-orientation') === 'vertical' ? 'vertical' : 'horizontal', fill: n.classList.contains('is-fill'), place: n.classList.contains('is-edge-left') ? 'left' : n.classList.contains('is-edge-right') ? 'right' : 'inline' }, pair);
     if (tag === 'DIV' && cls.contains('wv-spacer')) {
       const size = classOf(n, 'wv-spacer--');
       return make('spacer', { size: ['sm', 'md', 'lg', 'xl'].includes(size) ? size : 'md' }, pair);

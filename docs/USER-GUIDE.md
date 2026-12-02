@@ -6,7 +6,7 @@
 
 Pocket-Web-Studio lets you build a website by dragging things onto a page and typing on it. You never need to write code: it writes the HTML, CSS and JavaScript for you, and the result works on computers, tablets and phones.
 
-This guide is for version 2.4.
+This guide is for version 2.4.1.
 
 ---
 
@@ -44,7 +44,7 @@ Download the installer for your computer from the project's **Releases** page on
 
 | Computer | File to download |
 | --- | --- |
-| Windows | `Pocket-Web-Studio Setup 2.4.0.exe` |
+| Windows | `Pocket-Web-Studio Setup 2.4.1.exe` |
 | Linux | the `.AppImage` (runs on most Linux systems) or the `.deb` (Ubuntu, Debian, Mint) |
 | Mac | the `.dmg` |
 
@@ -168,7 +168,7 @@ If you move it to another page, Pocket-Web-Studio opens that page so you can see
 | Button | A call to action that links somewhere. |
 | Link | A simple text link, with an optional arrow. |
 | Picture | A photo or image, with a caption, a description, a shape and an optional link. |
-| Line | A divider between parts of a page. It can run **across** or **up and down**. An upright line can have a set length or **fill the column** from top to bottom. |
+| Line | A divider between parts of a page. It can run **across** or **up and down**. See [Upright lines](#upright-lines) below. |
 | Space | Empty space of a height you choose. |
 | Gallery | A grid of pictures that open larger when clicked. |
 | Slideshow | Pictures that change by themselves, with an optional slow zoom. |
@@ -181,6 +181,17 @@ If you move it to another page, Pocket-Web-Studio opens that page so you can see
 | Questions | Questions and answers that open when clicked (FAQs). |
 | Contact form | A form visitors fill in to contact you. See [Contact forms](#14-contact-forms). |
 | Own code | Your own HTML, such as a booking widget someone gave you. Pictures you've added can be used in it. |
+
+### Upright lines
+
+Select a **Line** and set **Direction** to **Up and down**. Then choose **Where**:
+
+- **Left side** or **Right side:** the line runs down that side of its column, the full height of the section's contents, beside everything in the column. Next to another column, it sits in the gap between the two. In a section with one column, it makes an accent bar beside your text.
+- **Between items:** the line sits in the column above or below the other items, with a set length or filling the column's height. Use this when the line has a column of its own.
+
+When you first turn a line upright, Pocket-Web-Studio picks the side for you if there are other items in the column. **Line colour** in the Look settings sets its colour. On phones, where columns stack, lines between columns turn into lines across.
+
+For a line between every column of a section, select the section and use **Lines between columns** instead.
 
 ---
 

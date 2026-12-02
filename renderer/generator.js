@@ -446,24 +446,41 @@ a { color: var(--c-link, var(--c-primary)); text-underline-offset: 0.18em; }
 .wv-form .wv-btn { justify-self: start; }
 
 /* ---------- Dividers, spacers, scrolling text ---------- */
-.wv-divider { width: 100%; margin: 0.25rem 0; border: 0; border-top: 2px solid color-mix(in srgb, currentColor 18%, transparent); }
+.wv-divider { width: 100%; margin: 0.25rem 0; border: 0; border-top: 2px solid var(--line, color-mix(in srgb, currentColor 18%, transparent)); }
 .wv-divider--dashed { border-top-style: dashed; }
 .wv-divider--dotted { border-top-style: dotted; border-top-width: 4px; }
-.wv-divider--short { width: 5rem; border-top: 4px solid var(--c-accent); border-radius: 4px; }
+.wv-divider--short { width: 5rem; border-top: 4px solid var(--line, var(--c-accent)); border-radius: 4px; }
 .wv-divider--short.align-center { margin-inline: auto; }
-.wv-divider.is-vertical { width: 0; height: var(--len, 8rem); margin: 0; align-self: flex-start; border-top: 0; border-left: 2px solid color-mix(in srgb, currentColor 18%, transparent); }
+/* upright lines: in the flow between items */
+.wv-divider.is-vertical { width: 0; height: var(--len, 8rem); margin: 0; align-self: flex-start; border-top: 0; border-left: 2px solid var(--line, color-mix(in srgb, currentColor 18%, transparent)); }
 .wv-divider.is-vertical.align-center { align-self: center; margin-inline: 0; }
 .wv-divider.is-vertical.align-right { align-self: flex-end; margin-left: 0; }
 .wv-divider--dashed.is-vertical { border-left-style: dashed; }
 .wv-divider--dotted.is-vertical { border-left-width: 4px; border-left-style: dotted; }
-.wv-divider--short.is-vertical { height: var(--len, 3rem); border-left: 4px solid var(--c-accent); border-radius: 4px; }
+.wv-divider--short.is-vertical { height: var(--len, 3rem); border-left: 4px solid var(--line, var(--c-accent)); border-radius: 4px; }
 .wv-divider.is-fill { height: auto; flex: 1 1 auto; min-height: 3rem; }
 .wv-col:has(> .wv-divider.is-fill) { align-self: stretch; }
+/* upright lines down the side of a column, beside everything in it */
+.wv-col:has(> .wv-divider.is-edge) { position: relative; align-self: stretch; }
+.wv-divider.is-edge { position: absolute; top: 0; bottom: 0; height: auto; min-height: 0; }
+.wv-divider.is-vertical.is-edge, .wv-divider.is-vertical.is-edge.align-center, .wv-divider.is-vertical.is-edge.align-right { align-self: stretch; margin: 0; }
+.wv-divider.is-edge-left { left: calc(var(--col-gap, 2rem) / -2); }
+.wv-divider.is-edge-right { right: calc(var(--col-gap, 2rem) / -2); }
+.wv-col:first-child > .wv-divider.is-edge-left { left: 0; }
+.wv-col:last-child > .wv-divider.is-edge-right { right: 0; }
+.wv-col:first-child:has(> .wv-divider.is-edge-left) { padding-left: 1.5rem; }
+.wv-col:last-child:has(> .wv-divider.is-edge-right) { padding-right: 1.5rem; }
 @media (max-width: 760px) {
-  .wv-cols:not(.cols-1) .wv-divider.is-vertical:not(.wv-divider--short) { width: 100%; height: 0; min-height: 0; flex: none; align-self: stretch; border-left: 0; border-top: 2px solid color-mix(in srgb, currentColor 18%, transparent); }
+  .wv-cols:not(.cols-1) .wv-divider.is-vertical:not(.wv-divider--short):not(.is-edge) { width: 100%; height: 0; min-height: 0; flex: none; align-self: stretch; border-left: 0; border-top: 2px solid var(--line, color-mix(in srgb, currentColor 18%, transparent)); }
   .wv-cols:not(.cols-1) .wv-divider--dashed.is-vertical { border-top-style: dashed; }
   .wv-cols:not(.cols-1) .wv-divider--dotted.is-vertical { border-top-width: 4px; border-top-style: dotted; }
-  .wv-cols:not(.cols-1) .wv-divider--short.is-vertical { width: 5rem; height: 0; border-left: 0; border-top: 4px solid var(--c-accent); }
+  .wv-cols:not(.cols-1) .wv-divider--short.is-vertical:not(.is-edge) { width: 5rem; height: 0; border-left: 0; border-top: 4px solid var(--line, var(--c-accent)); }
+  /* between stacked columns the side lines become lines across */
+  .wv-cols:not(.cols-1) .wv-col:not(:first-child) > .wv-divider.is-edge-left, .wv-cols:not(.cols-1) .wv-col:not(:last-child) > .wv-divider.is-edge-right { left: 0; right: 0; width: auto; height: 0; border-left: 0; border-top: 2px solid var(--line, color-mix(in srgb, currentColor 18%, transparent)); }
+  .wv-cols:not(.cols-1) .wv-col:not(:first-child) > .wv-divider.is-edge-left { top: calc(var(--col-gap, 2rem) / -2); bottom: auto; }
+  .wv-cols:not(.cols-1) .wv-col:not(:last-child) > .wv-divider.is-edge-right { top: auto; bottom: calc(var(--col-gap, 2rem) / -2); }
+  .wv-cols:not(.cols-1) .wv-col:not(:first-child) > .wv-divider--dashed.is-edge-left, .wv-cols:not(.cols-1) .wv-col:not(:last-child) > .wv-divider--dashed.is-edge-right { border-top-style: dashed; }
+  .wv-cols:not(.cols-1) .wv-col:not(:first-child) > .wv-divider--dotted.is-edge-left, .wv-cols:not(.cols-1) .wv-col:not(:last-child) > .wv-divider--dotted.is-edge-right { border-top-style: dotted; border-top-width: 4px; }
 }
 .wv-spacer--sm { height: 1rem; }
 .wv-spacer--md { height: 2.5rem; }
@@ -551,7 +568,7 @@ const TEXTY = new Set(['heading', 'text', 'quote', 'faq', 'table', 'form', 'tick
 function elementRules(site, el, o) {
   const st = el.style || {}, p = el.props || {}, d = [], extra = [];
   const sel = '.e-' + el.id;
-  if (st.color && colorCss(st.color)) d.push('color: ' + colorCss(st.color));
+  if (st.color && colorCss(st.color)) d.push(el.type === 'divider' ? '--line: ' + colorCss(st.color) : 'color: ' + colorCss(st.color));
   if (st.bg && colorCss(st.bg)) {
     if (el.type === 'ticker') d.push('background-color: ' + colorCss(st.bg));
     else d.push('background-color: ' + colorCss(st.bg));
@@ -569,7 +586,7 @@ function elementRules(site, el, o) {
     else d.push('box-shadow: ' + SHADOW);
   }
   const pct = Math.max(5, Math.min(100, Math.round(+st.width) || 100));
-  if (st.width && pct < 100) {
+  if (st.width && pct < 100 && !(el.type === 'divider' && p.direction === 'vertical')) {
     d.push('width: 100%');
     d.push('max-width: ' + pct + '%');
     extra.push('@media (max-width: 760px) { ' + sel + ' { max-width: 100%; } }');
@@ -580,7 +597,7 @@ function elementRules(site, el, o) {
     if (p.ratio && p.ratio !== 'original' && RATIOS[p.ratio]) d.push('--ratio: ' + RATIOS[p.ratio]);
   }
   if ((el.type === 'slideshow' || el.type === 'video' || el.type === 'map') && p.ratio && RATIOS[p.ratio]) d.push('--ratio: ' + RATIOS[p.ratio]);
-  if (el.type === 'divider' && p.direction === 'vertical' && !p.fill && +p.length) d.push('--len: ' + Math.max(16, Math.min(800, Math.round(+p.length))) + 'px');
+  if (el.type === 'divider' && p.direction === 'vertical' && !p.fill && !['left', 'right'].includes(p.place) && +p.length) d.push('--len: ' + Math.max(16, Math.min(800, Math.round(+p.length))) + 'px');
   if (el.type === 'slideshow') { const sm = { wide: '3 / 2', panorama: '16 / 9' }[p.ratio || 'wide']; if (sm) d.push('--ratio-sm: ' + sm); }
   if (['gallery', 'slideshow', 'image', 'card'].includes(el.type) && FOCUS[p.focus]) d.push('--focus: ' + FOCUS[p.focus]);
   const SHAPES = { square: '1 / 1', landscape: '4 / 3', portrait: '3 / 4', wide: '16 / 9', panorama: '21 / 9', circle: '1 / 1' };
@@ -1062,7 +1079,8 @@ const RENDER = {
   },
   divider(w, site, el, o) {
     const vert = el.props.direction === 'vertical';
-    w.line('<hr' + elAttrs(site, el, o, 'wv-divider wv-divider--' + (el.props.variant || 'line'), vert ? { cls: ['is-vertical', el.props.fill ? 'is-fill' : null], attrs: { 'aria-orientation': 'vertical' } } : undefined) + '>');
+    const edge = vert && (el.props.place === 'left' || el.props.place === 'right') ? el.props.place : '';
+    w.line('<hr' + elAttrs(site, el, o, 'wv-divider wv-divider--' + (el.props.variant || 'line'), vert ? { cls: ['is-vertical', edge ? 'is-edge is-edge-' + edge : el.props.fill ? 'is-fill' : null], attrs: { 'aria-orientation': 'vertical' } } : undefined) + '>');
   },
   spacer(w, site, el, o) {
     w.line('<div' + elAttrs(site, el, o, 'wv-spacer wv-spacer--' + (el.props.size || 'md'), { attrs: { 'aria-hidden': 'true' } }) + '></div>');

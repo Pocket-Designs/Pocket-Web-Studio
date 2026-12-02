@@ -178,7 +178,7 @@ element = {
 
 **Element types:** `heading`, `text`, `button`, `link`, `image`, `divider`, `spacer`, `gallery`, `slideshow`, `video`, `map`, `ticker`, `card`, `quote`, `table`, `faq`, `form`, `html`.
 
-**Line props:** `divider` has `variant` (`line` | `dashed` | `dotted` | `short`), `direction` (`horizontal` | `vertical`), and for upright lines `fill` (run the full height of the column) or `length` (16–800 px, output as `--len`). Upright lines in a multi-column section turn horizontal at phone width.
+**Line props:** `divider` has `variant` (`line` | `dashed` | `dotted` | `short`), `direction` (`horizontal` | `vertical`), and for upright lines `place` (`left` | `right` | `inline`). `left`/`right` lines are absolutely positioned down the side of their column (`.is-edge`, in the column gap when there's a neighbour); they must keep `align-self: stretch`, because Chromium shrinks an absolutely positioned flex child with any other `align-self` to zero height. `inline` lines use `fill` (stretch to the row) or `length` (16–800 px, output as `--len`). The element's colour is output as `--line`. Upright lines in a multi-column section turn horizontal at phone width.
 
 **Picture fitting props:** `focus` (`top` | `center` | `bottom`) on `image`, `card`, `gallery` and `slideshow` sets which part of a cropped picture stays in view (`--focus` → `object-position`). Galleries use `columns` (1–6, the most per row), `ratio` (`square` | `landscape` | `portrait` | `original`, where `original` gives a masonry layout) and `gap`. Slideshows use `ratio` (`landscape` | `wide` | `panorama`) and `fit` (`fill` | `whole`).
 
@@ -357,7 +357,7 @@ A `.pocketweb` file is JSON:
 {
   "format": "pocket-project",
   "version": 2,
-  "app": "Pocket-Web-Studio 2.4.0",
+  "app": "Pocket-Web-Studio 2.4.1",
   "saved": "2026-11-14T12:00:00.000Z",
   "site": { … },
   "assets": { "photo-1.webp": { "mime": "image/webp", "w": 1600, "h": 1067, "data": "<base64>" } }
@@ -438,7 +438,7 @@ Before a release, check in the running app:
 - [ ] Drag from the Add tab, drag existing elements and sections, resize with the handles.
 - [ ] Move an item with the toolbar arrows, Alt+arrows and Move to… (including to another page); cut, copy and paste an item and a section between pages.
 - [ ] Back to top / Go to bottom: turn on in the Design tab; in Preview they appear and hide while scrolling and reach the top and the end.
-- [ ] Lines: an upright Line (set length and fill), and Lines between columns, at desktop and phone width.
+- [ ] Lines: an upright Line on the left side, right side and between items (set length and fill), and Lines between columns, at desktop and phone width.
 - [ ] Pages: add, reorder, put one in a drop-down, delete the parent.
 - [ ] Preview at all three sizes; the drop-down menu works with mouse and keyboard.
 - [ ] Spelling: underlines, right-click suggestions, F7 check.

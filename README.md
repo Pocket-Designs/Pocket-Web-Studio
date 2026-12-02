@@ -13,7 +13,7 @@ A drag-and-drop website builder for people who don't write code. Build pages vis
 - **Type on the page.** Click any text to change it. Select words in a text box to make them bold, italic, a list or a link.
 - **Resize things.** Drag the round handle on the edge of a picture, card, gallery, table, text box and more to set its width, or use the Width slider. Drag the bottom handle of a space or an upright line to set its height. Crop pictures to square, portrait, wide or circle shapes.
 - **Back to top and Go to bottom buttons.** Turn on round buttons that stay in the corner of the screen on every page. "Back to top" appears once visitors scroll down, and "Go to bottom" hides when they reach the end. Choose arrows only or arrows and words, the corner and the colours.
-- **Lines across and up and down.** The Line element can run across or up and down, and any section with more than one column can show lines between its columns. On phones, where columns stack, they turn into lines across.
+- **Lines across and up and down.** The Line element can run across or up and down. An upright line can run down the left or right side of its column, beside everything in it (or in the gap next to the neighbouring column), or sit between items. Any section with more than one column can also show lines between all its columns. On phones, where columns stack, they turn into lines across.
 - **Links.** Add a Link element, turn any heading, button, picture or card into a link, or select words in a text box and press Ctrl+K. Links can go to another page, a section of a page, a web address, an email address or a phone number.
 - **Drop-down menus.** Put pages under another page to make a drop-down in the header menu, and add extra menu links to other websites. Drop-downs work with the mouse, the keyboard and on phones.
 - **Spell checker.** Mistakes are underlined as you type; right-click for suggestions. Press F7 to check every page at once, change a word everywhere, or add it to your dictionary. The dictionary follows your website's language.
@@ -57,7 +57,7 @@ npm test           # generate sample sites and check them against the HTML stand
 The repository includes a GitHub Actions workflow (`.github/workflows/build.yml`), so you don't need Windows, a Mac or Wine to build:
 
 1. Push the project to a GitHub repository. Every push and pull request runs the tests.
-2. To build the installers, create a release on GitHub.com (**Releases › Draft a new release**, type a new tag such as `v2.4.0`, then **Publish release**), or open the **Actions** tab, choose **Build** and press **Run workflow**.
+2. To build the installers, create a release on GitHub.com (**Releases › Draft a new release**, type a new tag such as `v2.4.1`, then **Publish release**), or open the **Actions** tab, choose **Build** and press **Run workflow**.
 3. GitHub builds the Windows setup (.exe), the Linux AppImage and .deb, and the macOS .dmg, and attaches them to a GitHub Release. Download them from the repository's **Releases** page.
 
 The builds are not code-signed, so Windows SmartScreen and macOS Gatekeeper will warn the first time they are opened.

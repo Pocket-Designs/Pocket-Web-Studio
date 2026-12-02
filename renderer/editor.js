@@ -124,7 +124,7 @@ let history = [], hIndex = -1, lastKey = null, lastTime = 0;
 let drag = null, dropTarget = null;
 let previewPage = null;
 let codeFile = 'index.html';
-let appVersion = '2.4.0';
+let appVersion = '2.4.1';
 const LOGO_SRC = (document.querySelector('.brand-logo') || {}).src || 'logo.png';
 
 const uid = () => Math.random().toString(36).slice(2, 7) + Date.now().toString(36).slice(-3);
@@ -346,6 +346,8 @@ html { scroll-behavior: auto !important; }
 #wv-root [contenteditable] { cursor: text; }
 #wv-root [data-wv-section]:hover, #wv-root [data-wv-part]:hover { outline: 1px dashed rgba(47, 91, 234, 0.45); outline-offset: -1px; }
 #wv-root [data-wv]:hover { outline: 1.5px dashed rgba(47, 91, 234, 0.85); outline-offset: 3px; }
+#wv-root .wv-divider.is-vertical:not(.is-edge) { position: relative; }
+#wv-root .wv-divider.is-vertical::after { content: ""; position: absolute; top: 0; bottom: 0; left: -9px; width: 18px; cursor: pointer; }
 #wv-root .wv-is-selected { outline: 2px solid #2f5bea !important; outline-offset: 3px !important; }
 #wv-root [data-wv-section].wv-is-selected, #wv-root [data-wv-part].wv-is-selected { outline-offset: -2px !important; }
 #wv-root [contenteditable]:focus { outline: 2px solid #2f5bea; outline-offset: 3px; }
@@ -542,7 +544,7 @@ function addResizeHandles(n, ui, H) {
     hd.style.top = (r.top + sy + Math.min(r.height / 2, 120)) + 'px';
     ui.appendChild(hd);
   }
-  if (f.el.type === 'spacer' || (f.el.type === 'divider' && f.el.props.direction === 'vertical' && (!f.el.props.fill || f.el.props.variant === 'short'))) {
+  if (f.el.type === 'spacer' || (f.el.type === 'divider' && f.el.props.direction === 'vertical' && !['left', 'right'].includes(f.el.props.place) && (!f.el.props.fill || f.el.props.variant === 'short'))) {
     const hd = H('span', { class: 'wv-rs v', title: f.el.type === 'spacer' ? 'Drag to change the height' : 'Drag to change the length', 'data-resize': 'height' });
     hd.style.left = (r.left + sx + r.width / 2) + 'px';
     hd.style.top = (r.bottom + sy) + 'px';
@@ -1692,15 +1694,28 @@ const CONTENT = {
   },
   divider: el => {
     const vert = el.props.direction === 'vertical';
+    const place = el.props.place === 'left' || el.props.place === 'right' ? el.props.place : 'inline';
+    const inline = vert && place === 'inline';
     return [
       field('Direction', segCtl([{ v: 'horizontal', label: 'Across' }, { v: 'vertical', label: 'Up and down' }], vert ? 'vertical' : 'horizontal', v => setEl(el, () => {
         el.props.direction = v;
+        if (v === 'vertical' && !el.props.place) {
+          // Beside the other things in the column, unless the line is on its own
+          const f = findElement(el.id);
+          const alone = !f || f.col.elements.length === 1;
+          el.props.place = alone ? 'inline' : (f.colIndex > 0 || f.section.columns.length === 1 ? 'left' : 'right');
+          if (alone) el.props.fill = true;
+        }
         if (v === 'vertical' && !el.style.align) el.style.align = 'center';
-      }, null, { panel: true })), vert ? 'In a section with more than one column, it turns into a line across on phones, where the columns stack.' : null),
-      field('Style', segCtl([{ v: 'line', label: 'Line' }, { v: 'dashed', label: 'Dashed' }, { v: 'dotted', label: 'Dotted' }, { v: 'short', label: 'Short' }], el.props.variant || 'line', v => setEl(el, () => { el.props.variant = v; }, null, { panel: true }))),
-      vert && el.props.variant !== 'short' ? field('Height', segCtl([{ v: false, label: 'Set height' }, { v: true, label: 'Fill the column' }], !!el.props.fill, v => setEl(el, () => { el.props.fill = v; }, null, { panel: true })), el.props.fill ? 'The line runs the full height of its row, next to whatever is in the other columns.' : null) : null,
-      vert && (!el.props.fill || el.props.variant === 'short') ? field('Length', rangeCtl(16, 800, 8, +el.props.length || (el.props.variant === 'short' ? 48 : 128), v => setEl(el, () => { el.props.length = v; }, 'length'), v => v + ' px'), 'Or drag the handle at the bottom of the line on the page.') : null,
-      vert ? h('div', { class: 'tip' }, icon('section'), h('p', null, 'Want a line between columns? Select the section and choose “Lines between columns”.')) : null
+      }, null, { panel: true }))),
+      vert ? field('Where', segCtl([{ v: 'left', label: 'Left side' }, { v: 'right', label: 'Right side' }, { v: 'inline', label: 'Between items' }], place, v => setEl(el, () => { el.props.place = v; }, null, { panel: true })),
+        place === 'inline' ? 'The line sits in the column, above or below the other items. Put it in a column of its own to have it beside things.'
+          : 'The line runs down the ' + place + ' side of its column, the full height of the section’s contents. Next to another column, it sits in the gap between them.') : null,
+      field('Style', segCtl([{ v: 'line', label: 'Line' }, { v: 'dashed', label: 'Dashed' }, { v: 'dotted', label: 'Dotted' }, { v: 'short', label: 'Short' }].filter(o => !(vert && place !== 'inline' && o.v === 'short')), el.props.variant || 'line', v => setEl(el, () => { el.props.variant = v; }, null, { panel: true }))),
+      inline && el.props.variant !== 'short' ? field('Height', segCtl([{ v: false, label: 'Set height' }, { v: true, label: 'Fill the column' }], !!el.props.fill, v => setEl(el, () => { el.props.fill = v; }, null, { panel: true })), el.props.fill ? 'The line stretches to the height of the tallest column in its row.' : null) : null,
+      inline && (!el.props.fill || el.props.variant === 'short') ? field('Length', rangeCtl(16, 800, 8, +el.props.length || (el.props.variant === 'short' ? 48 : 128), v => setEl(el, () => { el.props.length = v; }, 'length'), v => v + ' px'), 'Or drag the handle at the bottom of the line on the page.') : null,
+      vert ? h('p', { class: 'hint' }, 'On phones, where columns stack, lines between columns turn into lines across.') : null,
+      vert ? h('div', { class: 'tip' }, icon('section'), h('p', null, 'For lines between all the columns of a section, select the section and choose “Lines between columns”.')) : null
     ];
   },
   spacer: el => [
@@ -1716,7 +1731,8 @@ const CONTENT = {
 // Look options an element offers (an upright line has no width).
 function styleSupport(el) {
   const sup = STYLE_SUPPORT[el.type] || [];
-  return el.type === 'divider' && el.props.direction === 'vertical' ? sup.filter(k => k !== 'width') : sup;
+  if (el.type === 'divider' && el.props.direction === 'vertical') return sup.filter(k => k !== 'width' && !(k === 'align' && ['left', 'right'].includes(el.props.place)));
+  return sup;
 }
 function widthCtl(el) {
   const st = el.style;
@@ -1736,7 +1752,7 @@ function stylePanel(el) {
   if (sup.includes('align')) out.push(field('Line up', segCtl([{ v: 'left', icon: 'left', title: 'Left' }, { v: 'center', icon: 'center', title: 'Centre' }, { v: 'right', icon: 'right', title: 'Right' }], st.align || 'left', v => s(() => { st.align = v; }), { cls: 'icons' })));
   if (sup.includes('width')) out.push(field('Width', widthCtl(el), 'Drag the round handle on the right edge of the item on the page to resize it there too.'));
   if (sup.includes('size')) out.push(field('Text size', selectCtl(SIZE_OPTS, st.size || '', v => s(() => { st.size = v; }))));
-  if (sup.includes('color')) out.push(field('Text colour', colorCtl(st.color, v => s(() => { st.color = v; }), { noneLabel: 'Automatic' })));
+  if (sup.includes('color')) out.push(field(el.type === 'divider' ? 'Line colour' : 'Text colour', colorCtl(st.color, v => s(() => { st.color = v; }), { noneLabel: 'Automatic' })));
   if (sup.includes('bg')) out.push(field('Background', colorCtl(st.bg, v => s(() => { st.bg = v; }))));
   if (sup.includes('padding')) out.push(field('Inner space', segCtl([{ v: '', label: 'Auto' }, { v: 'none', label: 'None' }, { v: 'sm', label: 'S' }, { v: 'md', label: 'M' }, { v: 'lg', label: 'L' }], st.padding || '', v => s(() => { st.padding = v; }))));
   if (sup.includes('radius')) out.push(field('Corners', segCtl([{ v: '', label: 'Site' }, { v: 'none', label: 'Square' }, { v: 'sm', label: 'S' }, { v: 'md', label: 'M' }, { v: 'lg', label: 'L' }], st.radius || '', v => s(() => { st.radius = v; }))));
